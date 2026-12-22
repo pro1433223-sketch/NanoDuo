@@ -4,7 +4,13 @@
 
 NanoDuo 把 **iPod nano 第 7 代**变成蓝牙鼠标和短视频翻页遥控器。2.2 将原来分开的 NanoMouse 与 NanoFlip 合为一个应用。
 
-![NanoDuo 连接、模式切换和控制界面动图](preview.gif)
+## 下载与安装
+
+**先在 iPod nano 第 7 代上安装 [NanoApps](https://github.com/nfzerox/NanoApps#download-and-install-nanoapps)。** 确认主屏上的 NanoApps 应用能正常打开，再安装 NanoDuo。这个 ZIP 只包含 NanoDuo 和第三方声明，未包含 NanoApps 或系统固件。
+
+**[下载 NanoDuo 2.2 安装包（ZIP，177 KiB）](https://github.com/pro1433223-sketch/NanoDuo/releases/download/v2.2/NanoDuo-2.2-nano7.zip)** · [安装步骤](#安装步骤) · [版本说明](https://github.com/pro1433223-sketch/NanoDuo/releases/tag/v2.2)
+
+![NanoDuo 蓝牙连接、指针调速和按键设置动图](preview.gif)
 
 **想先试界面？** 在 [preview.html](preview.html) 文件页选择下载，在电脑浏览器打开。它是互动演示，不会连接真实的蓝牙设备。
 
@@ -13,46 +19,47 @@ NanoDuo 把 **iPod nano 第 7 代**变成蓝牙鼠标和短视频翻页遥控器
 <table>
   <tr><th>遥控主界面</th><th>翻页方式</th></tr>
   <tr>
-    <td><img src="douyin-remote.png" width="240" alt="遥控主界面：右边上箭头是上一条、下箭头是下一条"></td>
-    <td><img src="douyin-settings.png" width="240" alt="翻页方式：键盘翻页已选中"></td>
+    <td><img src="douyin-remote.png" width="240" alt="右边上箭头切到上一条，下箭头切到下一条"></td>
+    <td><img src="douyin-settings.png" width="240" alt="已选中键盘翻页"></td>
   </tr>
 </table>
 
-以上是 2.2 的界面预览，不是 iPad 实机录像。抖音仍在 **iPad** 上运行，nano 不播放视频，也不会替你打开抖音。
+在 iPad 上播放视频，用 nano 遥控。上图展示的是 NanoDuo 2.2 的操作界面。
 
-1. 在 nano 打开 NanoDuo，点「开始」，再到 iPad 的「设置 → 蓝牙」完成配对。回到 NanoDuo 的鼠标与遥控界面。
-2. **在 iPad 手动打开抖音**，进入短视频播放页。
-3. **轻点 nano 界面右侧栏顶端 `↑` 回上一条，底端 `↓` 去下一条。** 右侧栏中间是滚动区，不是切视频按钮。右下角菱形键默认发送播放／暂停指令，可在设置中自定义；是否响应取决于 iPad 和抖音版本。
-4. 不翻页时，先确认 iPad 上抖音处于播放页，再到 nano 左上角「齿轮 → 翻页方式」核对是否为默认的「键盘翻页」。备用方式面向不同 App 的输入行为，不承诺每种都适用于抖音。
+1. [安装并配对](#安装步骤)后，在 iPad 上打开抖音，进入短视频播放页。
+2. 轻点右侧上箭头看上一条，点下箭头看下一条。沿滑条上下滑动可以滚页。菱形键默认发送播放或暂停指令，长按可更换动作。
+3. 如果箭头没有翻页，先确认抖音处在视频播放页，再打开 nano 左上角的齿轮，点上下箭头和滑杆图标，确认已选「键盘翻页」。也可以试试「滑动翻页」。
 
-**验证边界：** 早期 NanoFlip 在开启辅助触控时实测过下一条；关闭辅助触控时，iPad 上实体键盘的 `↓` 也实测可切下一条。这两项不等于 NanoDuo 2.2 的 `↑/↓` 与播放／暂停已完成真机验收。目前不承诺 2.2 在所有 iPad 上免辅助触控。
+不同版本的 iPadOS 和抖音对键盘与媒体键的响应可能不同。可在交互预览里选择「鼠标与遥控」或「翻页设置」查看界面。
 
-交互预览里的页面选择器可打开「鼠标与遥控」和「翻页设置」，不需要连接设备。
+## 安装步骤
 
-## 安装所需环境
+适用于 **iPod nano 第 7 代**。本版按固件 1.1.2（39A10023）开发，其他固件的兼容性未验证。
 
-| 项目 | 要求 |
-| --- | --- |
-| 控制端 | iPod nano **第 7 代**，已经装好并能正常运行 NanoApps。原厂未装 NanoApps 的设备不能直接安装；没有验证其他代或所有固件版本。 |
-| 传输 | 能通过 USB 数据线把 nano 挂载成磁盘的电脑；已验证的是 macOS Finder。 |
-| 被控端 | 具备兼容蓝牙键盘或鼠标输入的设备，目标平台是 Mac 和 iPad。短视频翻页是否响应由对应 App 决定。 |
-| 应用包 | `NanoDuo-2.2-nano7.zip`，预编译 NanoApps 应用。**当前仓库未提供该 ZIP 下载**；本页的 HTML 和 GIF 不是安装包。 |
+1. **备份并准备 NanoApps。** 先备份 nano 上的数据。如果还在用出厂系统，请按 [NanoApps 安装指南](https://github.com/nfzerox/NanoApps#download-and-install-nanoapps) 选择对应机型并完成安装。已经能打开 NanoApps 应用的用户可直接继续。
+2. **下载并解压** [NanoDuo-2.2-nano7.zip](https://github.com/pro1433223-sketch/NanoDuo/releases/download/v2.2/NanoDuo-2.2-nano7.zip)。在 GitHub 的 **Assets** 中选择这个文件。GitHub 自动生成的 **Source code** 压缩包只包含仓库文件。
+3. **复制应用。** 用 USB 数据线连接电脑，将解压得到的整个 `NanoDuo.nanoapp` 文件夹复制到 nano 磁盘根目录的 `Apps/` 中。复制后应能看到 `Apps/NanoDuo.nanoapp/manifest.napp`。保留原有的 `Library/` 和 `Data/`。
+4. **安全推出** nano 再拔线。在主屏打开 NanoDuo。若图标没有出现，先检查文件夹层级和 NanoApps 是否能正常运行。
+5. **配对。** 关闭 nano 原系统的蓝牙，保持 Mac 或 iPad 蓝牙开启。打开 NanoDuo，点「开始配对」，在 Mac 或 iPad 上选择「NanoDuo」。确认两边的六位数字相同后再接受配对。
 
-## 如果你已经拿到安装包
+**从旧版升级**　先将旧应用文件夹备份到电脑。已有 NanoDuo 时，替换同名文件夹。原来使用双应用版的用户，确认新版可用后，可将 `NanoMouse.nanoapp` 和 `NanoFlip.nanoapp` 移出 `Apps/`，只留一个 NanoDuo 入口。
 
-1. 确认 nano 处于常规主屏，先备份原有应用和数据。用 **USB 数据线**接电脑，等磁盘出现。
-2. 解压 `NanoDuo-2.2-nano7.zip`，把完整的 `NanoDuo.nanoapp` 文件夹复制到 nano 磁盘的 `Apps/`。不要把 ZIP、里面的单个文件或仓库预览 HTML 单独复制进去。
-3. 安全推出 nano，再到设备主屏找 NanoDuo 图标。没有显示时先检查路径和原有 NanoApps 能否正常打开；不要格式化设备。
-4. 打开 NanoDuo，按界面开始连接，再到 Mac 或 iPad 的蓝牙设置尝试配对。在桌面或无关应用先确认指针或按键响应，再试短视频 App。若未连接或设备不响应，不代表已经验证了该主机或固件兼容。
+## 操作和退出
 
-## 2.2 的功能与限制
+- 在左侧点阵区滑动控制指针，底部是鼠标左右键。短按机身音量＋或－调节指针速度，长按分别向上或向下滚动。
+- 启动页齿轮可以保存按键默认值。连接后在「齿轮 → 按键设置」里做的修改只对本次运行生效。
+- 短按顶部电源键手动锁屏或唤醒。锁屏后侧键仍可触发操作。想暂时停止输入并保留本次配对，可选「齿轮 → 暂停控制」，再点「恢复控制」继续。
+- 右上角双箭头可切换 Mac 和 iPad。同一次运行最多记住两台设备，一次控制一台。
+- **返回原系统会重启 nano，并清除本次配对。** 点「齿轮 → 退出 → 重启」即可返回。如果再次配对失败，只在对应的 Mac 或 iPad 上忽略这台 nano 的旧蓝牙记录，再重新配对。
 
-- **鼠标与遥控**：合并在一个界面。鼠标模式底部保留左右键，右侧为滚动区和自定义动作按钮。
-- **实体键**：鼠标模式默认短按音量键调指针速度，长按上下滚动；齿轮入口可自定义。
-- **锁屏与暂停**：顶部键手动锁屏/唤醒，没有自动熄屏。暂停保留当前连接会话，不会返回原系统；实际设备上的锁屏和暂停行为仍待更多验证。
-- **退出与重连**：退出遥控后返回原系统仍要重启。重开后自动沿用配对、跨设备无缝切换、抖音关闭辅助触控后的完整支持均未完成真机验收。如果实体键故障，先确认当前版本有可用的退出方式，再进遥控模式。
-- **实测范围**：2.2 在一台 nano 7 上安装并读回校验。Mac、iPad 的移动和点击由旧版 NanoMouse 1.1 真机确认，不等于 2.2 全功能通过。
+## 安装包校验
 
-## 依赖与发布范围
+`NanoDuo-2.2-nano7.zip` 的 SHA-256 校验值为
 
-[NanoApps](https://github.com/nfzerox/NanoApps) 是第三方应用加载环境，不是 Apple 官方组件；蓝牙运行部分使用 [NanoOS](https://github.com/j-w-i/NanoOS) 与 [BTstack](https://github.com/bluekitchen/btstack)。这个仓库公开说明、图标和交互预览；现有设备包含第三方运行代码，尚未确认 NanoOS 的再分发许可，因此这里不提供安装 ZIP、固件、系统镜像或完整源码。该项目与 Apple、抖音无隶属关系。
+```text
+f945b823a886f91aab5393078c23bfd6f9be79ba387e0c056126fa90d253a11c
+```
+
+## 依赖与使用说明
+
+NanoDuo 依赖 [NanoApps](https://github.com/nfzerox/NanoApps) 加载，使用 [NanoOS](https://github.com/j-w-i/NanoOS)、[NanoEmu](https://github.com/tenspav/NanoEmu) 和 [BTstack](https://github.com/bluekitchen/btstack) 的组件。仅供个人非商业使用。请保留压缩包中的 `第三方声明.txt`。NanoOS 的再分发许可尚未确认。项目与 Apple、抖音无隶属关系。
